@@ -761,6 +761,22 @@ const STOCK_RECOUNTS_LATE = [
       {flavor:'Peppermint',type:'Carton',newQty:0,newPO:'PPP PO004R1 (รับแล้ว 25 Jun 2026 — รวมในยอดรายงาน APEX)'},
     ]
   },
+  // 1 Dec 2026: Ji นับสต็อกกล่องใน HK ที่ไทยยินตัน (ku) ใหม่ — Pride = "ปาร์ตี้" (Hongkong Party) · Donki ไม่ได้อยู่ในรายการที่ Ji แจ้ง คงค่าเดิม (ku 0)
+  // Ji แจ้งว่ายอด HK edition และ Black Spearmint ทั้งหมดที่ไทยยินตันจะโยกไปไว้ที่ APEX (ยังไม่ระบุวัน — "เดี๋ยวบอกอีกที") → ยังไม่ย้ายยอดในระบบ รอวันที่
+  {
+    id:'hk_ku_recount_1201',
+    market:'hk',
+    ref:'Ji นับสต็อกกล่องใน HK ที่ไทยยินตัน 1 Dec 2026',
+    items:[
+      {flavor:'Peppermint',ku:637},
+      {flavor:'Raspberry',ku:3446},
+      {flavor:'Honey lemon',ku:1041},
+      {flavor:'Melon',ku:3296},
+      {flavor:'Black Spearmint',ku:1644},
+      {flavor:'Pride',ku:83},
+      {flavor:'Hongkong edition',ku:6506},
+    ]
+  },
 ];
 // ข้อมูลที่ยังไม่ตรง/รอ Ji ยืนยัน (แสดงในหน้า KR) — ลบรายการออกเมื่อ Ji ตอบแล้ว
 const KR_STOCK_NOTES = []; // ว่าง = ไม่มีเรื่องรอ Ji ยืนยัน (12 Nov 2026 Ji ตอบครบแล้ว: ใช้ยอดรายงาน APEX เป็นหลัก)
@@ -1184,7 +1200,23 @@ const APEX_OVERRIDES = [
       +'รายการ: NUDE CAPSULE (งานฮ่องกง) 30 Capsules (full service) ราคา 11.06 บาท/ตลับ — Peppermint 69 ลัง = 16,560 ตลับ = 183,153.60 · Black Spearmint 41 ลัง = 9,840 ตลับ = 108,830.40 · Hongkong Special Edition 28 ลัง = 6,720 ตลับ = 74,323.20\n'
       +'รวม 138 ลัง = 33,120 ตลับ · ก่อน VAT 366,307.20 · VAT 7% 25,641.50 · ยอดรวม 391,948.70 บาท\n'
       +'หมายเหตุใน PO: 1) แผงรอง/กล่องใน เป็น AW ฮ่องกงปัจจุบัน (รบกวนส่ง AW ให้พรูฟก่อนผลิต) 2) กล่องลังงานไทย — ทาง APEX เป็นผู้สั่งซื้อ 3) ใช้ Shutter แบบเดิม 4) ตลับไม่มีสกรีนบนตลับคำว่า Sugar Free Mint 5) ส่งตรงไทยยินตัน 6) Spearmint ใช้เม็ดจาก PO068 ส่วนที่ตัดยอดออก 7) Hongkong Edition บรรจุ Peppermint 15, Honey Lemon 15',
-    remark:'HK Nude ตลับ (full service) รวม 33,120 ชิ้น = 138 ลัง: Peppermint 69 + Black Spearmint 41 + Hongkong Special Edition 28 ลัง · 391,948.70 บาท (รวม VAT) · ยังไม่มีกำหนดส่ง — รอ Ji แจ้ง (30 Nov 2026) · Spearmint ใช้เม็ดจาก PO 068 ส่วนที่ตัดยอดออก (ดู PO 068R1) · 30 Nov 2026: Ji แจ้งว่างานฮ่องกง Hongkong Edition (และ Donki) จะใช้ลัง Pride month มาแปะฉลากแทนการทำลังใหม่ · 30 Nov 2026: Ji สั่งตัดเฉพาะกล่องใน และให้ขึ้นเป็น "เตรียมตัดออก" (พรีวิว ยังไม่ตัดจริง): Peppermint 828 / Black Spearmint 492 / Hongkong edition 336 กล่องใน (ชิ้น ÷ 20) · ลังนอกไม่ใช่หน้าที่ของไทยยินตัน ไม่ตัดสต็อกลัง'},
+    remark:'HK Nude ตลับ (full service) รวม 33,120 ชิ้น = 138 ลัง: Peppermint 69 + Black Spearmint 41 + Hongkong Special Edition 28 ลัง · 391,948.70 บาท (รวม VAT) · ยังไม่มีกำหนดส่ง — รอ Ji แจ้ง (30 Nov 2026) · Spearmint ใช้เม็ดจาก PO 068 ส่วนที่ตัดยอดออก (ดู PO 068R1) · 30 Nov 2026: Ji แจ้งว่างานฮ่องกง Hongkong Edition (และ Donki) จะใช้ลัง Pride month มาแปะฉลากแทนการทำลังใหม่ · 30 Nov 2026: Ji สั่งตัดเฉพาะกล่องใน และให้ขึ้นเป็น "เตรียมตัดออก" (พรีวิว ยังไม่ตัดจริง): Peppermint 828 / Black Spearmint 492 / Hongkong edition 336 กล่องใน (ชิ้น ÷ 20) · ลังนอกไม่ใช่หน้าที่ของไทยยินตัน ไม่ตัดสต็อกลัง · 1 Dec 2026: Ji แจ้งว่ากล่องใน HK edition และ Black Spearmint ที่ไทยยินตันทั้งหมดจะโยกไปไว้ที่ APEX (วันที่ส่งรอ Ji แจ้ง)'},
+  // 2 Dec 2026: Ji ส่งไฟล์ PO ตัวจริง APEX PO 070 (USA เฉพาะตลับ — Peppermint 150,000) ลงวันที่ 1 Dec 2026 — ยังไม่มีกำหนดส่ง (รอ Ji แจ้ง ห้ามเดา)
+  {apexPO:'PO 070', newEntry:true, nat:'USA', schedUnit:'pcs', schedTag:'ตลับ', sentText:'1 Dec 2026',
+    schedItems:[{f:'Peppermint',q:150000}],
+    detail:'ลูกค้า: บริษัท เอเพ็กซ์พลาสเทค จำกัด (สำนักงานใหญ่) · เลข PO 01INT-APX26/070 · วันที่ PO 1 Dec 2026 (ผู้สั่งซื้อและผู้อนุมัติลงนาม 1 Dec 2026) · เงื่อนไขชำระเงิน 45 วัน · ใบเสนอราคา Jintan_690402-01\n'
+      +'รายการ: NUDE CAPSULE (เฉพาะตลับ USA แบบใหม่ — ชิ้นอะไหล่ใหม่ — Screen padding ใหม่ 2025) — Peppermint Flavor 150,000 ตลับ × 8.40 บาท = 1,260,000.00 บาท\n'
+      +'รวมก่อน VAT 1,260,000.00 · VAT 7% 88,200.00 · ยอดรวม 1,348,200.00 บาท\n'
+      +'หมายเหตุใน PO: 1) ชิ้นอะไหล่ shutter ใหม่ 2) Padding แบบ stacked logo ใหม่ ปี 2025 3) Padding สีน้ำเงิน เป็นลูกศร "ซีล็อ" 4) บรรจุเม็ดอม 30 เม็ด ไม่เอาแผงรอง ใส่บรรจุถุง 1/1',
+    remark:'USA เฉพาะตลับบรรจุเม็ด (ตลับ) Peppermint 150,000 ชิ้น · 1,348,200.00 บาท (รวม VAT) · ยังไม่มีกำหนดส่ง — รอ Ji แจ้ง (2 Dec 2026)'},
+  // 2 Dec 2026: Ji ส่งไฟล์ PO ตัวจริง APEX PO 071 (USA APEX pack full service — Peppermint 10-pack + 5-pack) ลงวันที่ 1 Dec 2026 — ยังไม่มีกำหนดส่ง
+  {apexPO:'PO 071', newEntry:true, nat:'USA', sentText:'1 Dec 2026',
+    schedItems:[{f:'Peppermint (10-pack)',q:60960},{f:'Peppermint (5-pack)',q:73680}],
+    detail:'ลูกค้า: บริษัท เอเพ็กซ์พลาสเทค จำกัด (สำนักงานใหญ่) · เลข PO 01INT-APX26/071 · วันที่ PO 1 Dec 2026 (ผู้สั่งซื้อและผู้อนุมัติลงนาม 1 Dec 2026) · เงื่อนไขชำระเงิน 45 วัน · ใบเสนอราคา Jintan_690402-01\n'
+      +'รายการ: NUDE CAPSULE (USA APEX pack full service) ราคา 9.30 บาท/ตลับ — Peppermint (10-pack) 254 ลัง = 60,960 ตลับ = 566,928.00 · Peppermint (5-pack) 307 ลัง = 73,680 ตลับ = 685,224.00\n'
+      +'รวม 561 ลัง = 134,640 ตลับ · ก่อน VAT 1,252,152.00 · VAT 7% 87,650.64 · ยอดรวม 1,339,802.64 บาท\n'
+      +'หมายเหตุใน PO: 1) ชิ้นอะไหล่ shutter ใหม่ 2) Padding แบบ stacked logo ใหม่ ปี 2025 3) Padding สีน้ำเงิน เป็นลูกศร "ซีล็อ" 4) บรรจุเม็ดอม 30 เม็ด ไม่เอาแผงรอง ใส่บรรจุถุง 1/1',
+    remark:'USA APEX Full service — NUDE Capsule Peppermint (10-pack) 60,960 ชิ้น = 254 ลัง + (5-pack) 73,680 ชิ้น = 307 ลัง · รวม 134,640 ชิ้น = 561 ลัง · 1,339,802.64 บาท (รวม VAT) · ยังไม่มีกำหนดส่ง — รอ Ji แจ้ง (2 Dec 2026) · ตามสัดส่วน: 10-pack 1 ลัง = 24 กล่องใน = 240 ชิ้น → 254 ลัง = 6,096 กล่องใน · 5-pack 1 ลัง = 48 กล่องใน = 240 ชิ้น → 307 ลัง = 14,736 กล่องใน · วัสดุที่ Ji ส่งให้ APEX บันทึกแค่ว่าส่งอะไรเท่าไหร่ ไม่ต้องเช็คยอดขั้นต่ำ'},
   // 11 Nov 2026: Ji ส่งไฟล์ PO ตัวจริง APEX PO 067 (USA APEX Full service — Spearmint 10-pack) ลงวันที่ 9 Nov 2026 — ยังไม่มีกำหนดวันส่ง
   // ("กำหนดการถ้าได้แล้วจะบอก") จึงไม่ใส่ Expected/Actual ไม่ขึ้นแท็บกำหนดการ · ไม่ใส่ orderItems (ยังไม่ได้เริ่มเช็ควัสดุแพ็คของ PO นี้)
   {apexPO:'PO 067', newEntry:true, nat:'USA', sentText:'9 Nov 2026',
