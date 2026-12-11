@@ -789,6 +789,24 @@ const STOCK_RECOUNTS_LATE = [
       {flavor:'Hongkong edition',apex:6506,ku:0},
     ]
   },
+  // 11 Dec 2026: Ji แจ้งสต็อกกล่องใน HK ล่าสุด — "ที่ไทยยินตันส่งไป APEX": Peppermint 637 (ไทยยินตันเหลือ 0) / Spearmint 1,644 (ไทยยินตันเหลือ 900) / HK Edition 2,953 (ไทยยินตันหมด)
+  // ส่วนที่มีที่ไทยยินตัน: Honey lemon 3,441 / Raspberry 3,446 / Melon 3,296 / Party (=Pride) 83 · Ji ตอบ: ยอดที่ส่งไป APEX = ยอดที่บวกเพิ่มเข้า APEX, ใช้ตัวเลขใหม่ทั้งหมด
+  // Peppermint: APEX 3,904 + 637 = 4,541 · Black Spearmint: 1,644 ที่ส่งคือก้อนที่ย้ายไปแล้วตอน 2 Dec (APEX 127+1,644 = 1,771 ไม่นับซ้ำ) ไทยยินตัน 900 ใหม่ ·
+  // HK edition: APEX เดิม 0 + 2,953 = 2,953 (แทนที่ยอด 6,506 ที่ย้ายไว้ตอน 2 Dec — ยอดเดิมที่ไทยยินตัน 6,506 → ที่ส่งจริง 2,953)
+  {
+    id:'hk_recount_1211',
+    market:'hk',
+    ref:'Ji แจ้งสต็อกกล่องใน HK ล่าสุด 11 Dec 2026 (ยอดที่ไทยยินตันส่งไป APEX + ยอดคงเหลือที่ไทยยินตัน)',
+    items:[
+      {flavor:'Peppermint',apex:4541,ku:0},
+      {flavor:'Black Spearmint',apex:1771,ku:900},
+      {flavor:'Hongkong edition',apex:2953,ku:0},
+      {flavor:'Honey lemon',ku:3441},
+      {flavor:'Raspberry',ku:3446},
+      {flavor:'Melon',ku:3296},
+      {flavor:'Pride',ku:83},
+    ]
+  },
   // 8 Dec 2026: JRS JP26/005 (Duo Burster Peppermint) ส่งถึง APEX แล้ว 3 รอบ (30 Nov 11,000 / 1 Dec 8,945 / 3 Dec 300 = 20,245 กล่อง, ใบส่งของชั่วคราวเลขที่ 27/28/47)
   // → ยอดกล่องใน Peppermint ที่ APEX = 23,435 (รายงาน APEX 12 Nov) + 20,245 = 43,680 (ต้องเป็นค่าสัมบูรณ์หลัง recount 12 Nov เพราะ recount ทับ RECEIPTS)
   {
