@@ -1245,9 +1245,10 @@ const APEX_OVERRIDES = [
   // 2 Dec 2026: Ji ส่งไฟล์ PO ตัวจริง APEX PO 070 (USA เฉพาะตลับ — Peppermint 150,000) ลงวันที่ 1 Dec 2026 — ยังไม่มีกำหนดส่ง (รอ Ji แจ้ง ห้ามเดา)
   {apexPO:'PO 070', newEntry:true, nat:'USA', schedUnit:'pcs', schedTag:'ตลับ', sentText:'1 Dec 2026',
     // 8 Dec 2026: Ji ส่งแผนล่าสุดจากชีต — 3 รอบ รอบละ 50,000 ตลับ: 13 / 18 / 22 Jan 2027
-    expText:'13 Jan 2027\n18 Jan 2027\n22 Jan 2027', expD:null, actText:'13 Jan 2027\n18 Jan 2027\n22 Jan 2027', actD:null,
+    // 23 Dec 2026: Ji วางข้อความแผนใหม่ ("วันที่ 11 รับ 50,000 · 14/1/70 ส่งได้ 50,000 · วันที่ 18 รับ 50,000") และตอบว่า "รอบแรกคือ 11" → รอบแรกเป็น 11 Jan 2027 (เดิม 13 Jan); รอบ 18 / 22 Jan คงเดิม
+    expText:'11 Jan 2027\n18 Jan 2027\n22 Jan 2027', expD:null, actText:'11 Jan 2027\n18 Jan 2027\n22 Jan 2027', actD:null,
     rounds:[
-      {date:'13 Jan 2027', items:[{f:'Peppermint',q:50000}]},
+      {date:'11 Jan 2027', items:[{f:'Peppermint',q:50000}]},
       {date:'18 Jan 2027', items:[{f:'Peppermint',q:50000}]},
       {date:'22 Jan 2027', items:[{f:'Peppermint',q:50000}]},
     ],
@@ -1256,21 +1257,22 @@ const APEX_OVERRIDES = [
       +'รายการ: NUDE CAPSULE (เฉพาะตลับ USA แบบใหม่ — ชิ้นอะไหล่ใหม่ — Screen padding ใหม่ 2025) — Peppermint Flavor 150,000 ตลับ × 8.40 บาท = 1,260,000.00 บาท\n'
       +'รวมก่อน VAT 1,260,000.00 · VAT 7% 88,200.00 · ยอดรวม 1,348,200.00 บาท\n'
       +'หมายเหตุใน PO: 1) ชิ้นอะไหล่ shutter ใหม่ 2) Padding แบบ stacked logo ใหม่ ปี 2025 3) Padding สีน้ำเงิน เป็นลูกศร "ซีล็อ" 4) บรรจุเม็ดอม 30 เม็ด ไม่เอาแผงรอง ใส่บรรจุถุง 1/1',
-    remark:'USA เฉพาะตลับบรรจุเม็ด (ตลับ) Peppermint 150,000 ชิ้น · 1,348,200.00 บาท (รวม VAT) · กำหนดส่ง 3 รอบ (Ji แจ้ง 8 Dec 2026): 13 Jan 2027 50,000 / 18 Jan 2027 50,000 / 22 Jan 2027 50,000'},
+    remark:'USA เฉพาะตลับบรรจุเม็ด (ตลับ) Peppermint 150,000 ชิ้น · 1,348,200.00 บาท (รวม VAT) · กำหนดส่ง 3 รอบ (Ji แจ้ง 8 Dec 2026): 13 Jan 2027 50,000 / 18 Jan 2027 50,000 / 22 Jan 2027 50,000 · 23 Dec 2026: Ji แจ้งรอบแรกเป็น 11 Jan 2027 (ข้อความที่วาง: "วันที่ 11 รับ 50,000 · 14/1/70 ส่งได้ 50,000" — ใช้ 11 Jan ตามที่ Ji ตอบ) รอบ 18 และ 22 Jan คงเดิม'},
   // 2 Dec 2026: Ji ส่งไฟล์ PO ตัวจริง APEX PO 071 (USA APEX pack full service — Peppermint 10-pack + 5-pack) ลงวันที่ 1 Dec 2026 — ยังไม่มีกำหนดส่ง
   {apexPO:'PO 071', newEntry:true, nat:'USA', sentText:'1 Dec 2026',
     // 8 Dec 2026: Ji ส่งแผนล่าสุดจากชีต — 10-pack 29 Jan 2027 (60,960) · 5-pack 2 Feb 2027 (73,680) · คอลัมน์ Expiration ในชีตยังเป็น "รอ Confirm"
-    expText:'29 Jan 2027\n2 Feb 2027', expD:null, actText:'29 Jan 2027\n2 Feb 2027', actD:null,
+    // 23 Dec 2026: Ji วางข้อความ "21/1/70 ส่งได้ 60,960 · 25/1/70 ส่งได้ 73,680" และยืนยัน → 10-pack 21 Jan 2027 · 5-pack 25 Jan 2027
+    expText:'21 Jan 2027\n25 Jan 2027', expD:null, actText:'21 Jan 2027\n25 Jan 2027', actD:null,
     rounds:[
-      {date:'29 Jan 2027', items:[{f:'Peppermint (10-pack)',q:60960}]},
-      {date:'2 Feb 2027', items:[{f:'Peppermint (5-pack)',q:73680}]},
+      {date:'21 Jan 2027', items:[{f:'Peppermint (10-pack)',q:60960}]},
+      {date:'25 Jan 2027', items:[{f:'Peppermint (5-pack)',q:73680}]},
     ],
     schedItems:[{f:'Peppermint (10-pack)',q:60960},{f:'Peppermint (5-pack)',q:73680}],
     detail:'ลูกค้า: บริษัท เอเพ็กซ์พลาสเทค จำกัด (สำนักงานใหญ่) · เลข PO 01INT-APX26/071 · วันที่ PO 1 Dec 2026 (ผู้สั่งซื้อและผู้อนุมัติลงนาม 1 Dec 2026) · เงื่อนไขชำระเงิน 45 วัน · ใบเสนอราคา Jintan_690402-01\n'
       +'รายการ: NUDE CAPSULE (USA APEX pack full service) ราคา 9.30 บาท/ตลับ — Peppermint (10-pack) 254 ลัง = 60,960 ตลับ = 566,928.00 · Peppermint (5-pack) 307 ลัง = 73,680 ตลับ = 685,224.00\n'
       +'รวม 561 ลัง = 134,640 ตลับ · ก่อน VAT 1,252,152.00 · VAT 7% 87,650.64 · ยอดรวม 1,339,802.64 บาท\n'
       +'หมายเหตุใน PO: 1) ชิ้นอะไหล่ shutter ใหม่ 2) Padding แบบ stacked logo ใหม่ ปี 2025 3) Padding สีน้ำเงิน เป็นลูกศร "ซีล็อ" 4) บรรจุเม็ดอม 30 เม็ด ไม่เอาแผงรอง ใส่บรรจุถุง 1/1',
-    remark:'USA APEX Full service — NUDE Capsule Peppermint (10-pack) 60,960 ชิ้น = 254 ลัง + (5-pack) 73,680 ชิ้น = 307 ลัง · รวม 134,640 ชิ้น = 561 ลัง · 1,339,802.64 บาท (รวม VAT) · กำหนดส่ง (Ji แจ้ง 8 Dec 2026): 29 Jan 2027 10-pack 60,960 ชิ้น (254 ลัง) + 2 Feb 2027 5-pack 73,680 ชิ้น (307 ลัง) · Expiration ในชีตยังเป็น "รอ Confirm" · ตามสัดส่วน: 10-pack 1 ลัง = 24 กล่องใน = 240 ชิ้น → 254 ลัง = 6,096 กล่องใน · 5-pack 1 ลัง = 48 กล่องใน = 240 ชิ้น → 307 ลัง = 14,736 กล่องใน · วัสดุที่ Ji ส่งให้ APEX บันทึกแค่ว่าส่งอะไรเท่าไหร่ ไม่ต้องเช็คยอดขั้นต่ำ'},
+    remark:'USA APEX Full service — NUDE Capsule Peppermint (10-pack) 60,960 ชิ้น = 254 ลัง + (5-pack) 73,680 ชิ้น = 307 ลัง · รวม 134,640 ชิ้น = 561 ลัง · 1,339,802.64 บาท (รวม VAT) · กำหนดส่ง (Ji แจ้ง 23 Dec 2026): 21 Jan 2027 10-pack 60,960 ชิ้น (254 ลัง) + 25 Jan 2027 5-pack 73,680 ชิ้น (307 ลัง) (เดิม 29 Jan / 2 Feb) · Expiration ในชีตยังเป็น "รอ Confirm" · ตามสัดส่วน: 10-pack 1 ลัง = 24 กล่องใน = 240 ชิ้น → 254 ลัง = 6,096 กล่องใน · 5-pack 1 ลัง = 48 กล่องใน = 240 ชิ้น → 307 ลัง = 14,736 กล่องใน · วัสดุที่ Ji ส่งให้ APEX บันทึกแค่ว่าส่งอะไรเท่าไหร่ ไม่ต้องเช็คยอดขั้นต่ำ'},
   // 11 Nov 2026: Ji ส่งไฟล์ PO ตัวจริง APEX PO 067 (USA APEX Full service — Spearmint 10-pack) ลงวันที่ 9 Nov 2026 — ยังไม่มีกำหนดวันส่ง
   // ("กำหนดการถ้าได้แล้วจะบอก") จึงไม่ใส่ Expected/Actual ไม่ขึ้นแท็บกำหนดการ · ไม่ใส่ orderItems (ยังไม่ได้เริ่มเช็ควัสดุแพ็คของ PO นี้)
   {apexPO:'PO 067', newEntry:true, nat:'USA', sentText:'9 Nov 2026',
